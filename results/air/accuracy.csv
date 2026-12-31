@@ -1,0 +1,4 @@
+question,accuracy,low,high,chance
+which of 6 states,0.23,0.222,0.238,0.167
+which of 3 shapes,0.436,0.427,0.445,0.333
+Act docked or free,0.618,0.609,0.628,0.5

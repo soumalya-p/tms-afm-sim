@@ -1,0 +1,13 @@
+# Dried protein imaged in air on a benchtop AFM.
+# Drying factor, tip radius and noise were tuned to one image of apo tMS (1 um, 256 px, October 2026, unpublished).
+# They were fitted to all particles in that image, including some larger than one tMS, so treat them as provisional.
+pixel_nm: 3.906
+tip_radius_nm: 12.0
+tip_half_angle_deg: 15.0
+noise_nm: 0.25
+drying_factor: 0.20
+drying_mode: atoms          # squeezes atom centres but not atom radii; see LIMITATIONS.md
+grid_nm: 0.5
+threshold_nm: 1.2
+min_area_nm2: 100.0
+min_height_nm: 1.5

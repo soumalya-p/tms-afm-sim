@@ -1,0 +1,44 @@
+# Everything specific to T. thermophilus methionine synthase (tMS, UniProt Q5SKM5).
+# Residue numbers follow the PDB entries. Distances are in angstrom.
+
+# Versions of the PDB entries behind the published results. 9CBQ was replaced on 2026-11-18.
+pdb_versions: {8SSC: "1.1", 9CBP: "4.0", 9CBR: "4.0", 9CBO: "3.0", 9CBQ: "5.0"}
+
+base:                       # 8SSC is the only full-length structure (Act-on)
+  pdb: 8SSC
+  chain: A
+  arm:                      # its missing N-terminal arm comes from 9CBP
+    pdb: 9CBP
+    chain: A
+    residues: [1, 35]
+    fit: [359, 639]         # superposed on the Fol module
+
+# own:    residues taken from the state's own crystal structure
+# borrow: residues taken from the base model, superposed on `fit`
+# group:  overall shape
+states:
+  HcyOn:    {group: compact,      pdb: 9CBR, chain: A, own: [6, 872]}
+  preHcyOn: {group: compact,      pdb: 9CBP, chain: A, own: [1, 872]}
+  ActOn:    {group: intermediate}
+  FolOn:    {group: intermediate, pdb: 9CBQ, chain: A, own: [364, 872], borrow: [1, 363], fit: [364, 639]}
+  preFolOn: {group: elongated,    pdb: 9CBO, chain: A, own: [364, 872], borrow: [1, 363], fit: [364, 639]}
+  # 9CBO holds two arrangements. Reading chain D as Cap-on is our interpretation; the PDB title names only pre-Fol-on.
+  CapOn:    {group: elongated,    pdb: 9CBO, chain: D, own: [367, 872], borrow: [1, 366], fit: [367, 639]}
+
+act:                        # the activation module, moved as one rigid body
+  residues: [897, 1184]
+  anchor_core: 872          # last core residue; the linker 873-896 is not modelled
+  tether_fraction: 0.85     # longest reach as a share of the fully stretched linker
+  clash_distance: 3.0
+  clash_tolerance: 10       # atoms allowed closer than clash_distance
+  contact_distance: 4.5
+  min_contacts: 20          # atoms within contact_distance that count as docked
+  seed: 1
+
+library:
+  conformers_per_mode: 200  # per state, for docked and for free Act: 6 x 2 x 200 = 2,400
+  orientations: 20
+
+power:
+  pairs: [[HcyOn, CapOn], [HcyOn, FolOn], [FolOn, CapOn], [HcyOn, preHcyOn]]
+  particles: [50, 100, 200, 300, 500, 1000]

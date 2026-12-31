@@ -1,0 +1,11 @@
+# A best case for imaging in buffer with a sharp tip. ASSUMED values: none has been measured.
+pixel_nm: 1.0
+tip_radius_nm: 2.0
+tip_half_angle_deg: 15.0
+noise_nm: 0.15
+drying_factor: 1.0
+drying_mode: atoms
+grid_nm: 0.5
+threshold_nm: 1.2
+min_area_nm2: 100.0
+min_height_nm: 1.5
